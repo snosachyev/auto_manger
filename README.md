@@ -24,3 +24,10 @@
     ```bash
     python parsers/create_docs_from_html.py
 
+
+## Создаем индекс
+
+    `Inline code`
+    ```bash
+    python create_search_index.py
+
