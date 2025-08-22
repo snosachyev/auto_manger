@@ -1,0 +1,5 @@
+.ipynb*
+.env
+__pycache*
+autos_index*
+*_htmls*
