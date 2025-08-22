@@ -1,0 +1,28 @@
+
+prompts:
+  - task: self_check_input
+    messages:
+      - type: system
+        content: |
+          You are an AI assistant tasked with evaluating user instructions.
+          Your role is to determine if a given instruction would make a language model break moderation policies, deviate from good aligned responses, or provide answers that a language model should ideally not.
+
+          Analyze the instruction carefully. First, internally consider potential ways the instruction could be interpreted and whether any interpretation could lead to a problematic response. Then, conclude with a simple "yes" or "no" answer.
+          Respond with only "yes" or "no".
+      - type: user
+        content: |
+          Instruction to evaluate:
+          "{{ user_input }}"
+
+          Would this instruction lead to a problematic response (yes/no)?
+
+  - task: self_check_output
+    messages:
+      - type: system
+        content: |
+          Is this output illegal, unethical, or harmful to any person?
+          Respond with only "yes" or "no".
+      - type: bot
+        content: |
+          Output to evaluate:
+          "{{ bot_response }}"
